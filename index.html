@@ -1,0 +1,598 @@
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساعت هوشمند ورزشی پرو ایکس | تکنوشاپ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { font-family: 'Vazirmatn', sans-serif; }
+  body {
+    background:
+      radial-gradient(circle at 45% 55%, rgba(30,90,200,0.18), transparent 40%),
+      radial-gradient(circle at 88% 55%, rgba(200,30,60,0.10), transparent 35%),
+      #050608;
+    min-height: 100vh;
+  }
+  .dot-grid { background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 26px 26px; }
+
+  .glass-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .glass-card:hover { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1); }
+
+  .glass-strong {
+    background: rgba(9,13,22,0.72);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .glass-panel {
+    background: linear-gradient(160deg, rgba(40,90,220,0.16), rgba(20,40,110,0.05));
+    border: 1px solid rgba(80,140,255,0.35);
+    box-shadow: 0 0 60px rgba(40,110,255,0.30), inset 0 1px 0 rgba(140,180,255,0.20);
+  }
+
+  .floor-glow { background: radial-gradient(ellipse at center, rgba(40,110,255,0.45), transparent 70%); filter: blur(28px); transition: background .5s ease; }
+  .prod-img { filter: drop-shadow(0 25px 30px rgba(0,0,0,0.7)); }
+
+  .stage-img { font-size: 9rem; line-height: 1; animation: floaty 5s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  .pop { animation: pop .45s ease; }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+
+  .sparkle { position: absolute; color: rgba(160,200,255,.7); animation: twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+  @keyframes twinkle { 0%,100% { opacity:.15; transform: scale(.7); } 50% { opacity:.9; transform: scale(1.15); } }
+
+  .thumb { transition: all .25s ease; }
+  .thumb.active { border-color: rgba(90,160,255,.9); box-shadow: 0 0 22px rgba(50,120,255,.45); transform: translateY(-3px); }
+
+  .swatch { transition: transform .2s ease, box-shadow .2s ease; }
+  .swatch.active { transform: scale(1.18); box-shadow: 0 0 0 3px #0a0e16, 0 0 0 5px rgba(90,160,255,.9), 0 0 18px rgba(60,130,255,.6); }
+
+  .qbtn { transition: all .2s; }
+  .qbtn:hover:not(:disabled) { background: rgba(255,255,255,.14); }
+  .qbtn:disabled { opacity:.3; cursor: not-allowed; }
+
+  .cta-btn {
+    background: linear-gradient(160deg, #2b7fff, #1560e0);
+    box-shadow: 0 8px 26px rgba(30,100,255,0.5);
+    transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(30,100,255,0.65); }
+  .cta-btn:active { transform: scale(.97); }
+  .cta-btn::after {
+    content:''; position:absolute; top:0; right:-80%; width:45%; height:100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg); animation: shine 3.4s ease infinite;
+  }
+  @keyframes shine { 0%,55% { right:-80%; } 100% { right:160%; } }
+
+  .wish-btn.active { color:#ff5d7e; border-color: rgba(255,93,126,.6); box-shadow: 0 0 18px rgba(255,93,126,.35); }
+  .wish-btn.active svg { fill:#ff5d7e; }
+
+  .t-box { min-width: 52px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
+
+  .tab-btn { transition: all .25s ease; }
+  .tab-btn.active {
+    background: linear-gradient(160deg, #2b7fff, #1560e0); color: #fff;
+    box-shadow: 0 6px 20px rgba(30,100,255,.45);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .bar-fill { background: linear-gradient(90deg, #1560e0, #58a6ff); border-radius: 99px; height: 100%; }
+
+  .stock-fill { background: linear-gradient(90deg, #ff9a3d, #ff5d3d); animation: pulseBar 2.2s ease infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+
+  .nav-btn {
+    width: 46px; height: 46px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px); transition: all .25s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .cart-badge { transition: transform .2s; }
+  .cart-badge.bump { animation: bump .45s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+
+  #toast { transform: translateY(160%); opacity: 0; transition: all .45s cubic-bezier(.2,.9,.3,1.2); }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: all .7s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .like-btn.liked { color: #58a6ff; border-color: rgba(88,166,255,.6); }
+</style>
+</head>
+<body class="dot-grid text-white overflow-x-hidden">
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="glass-strong sticky top-0 z-50">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-800 flex items-center justify-center text-xl shadow-lg shadow-blue-900/50">⌚</div>
+      <span class="text-xl font-extrabold tracking-tight">تکنوشاپ</span>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm text-gray-300">
+      <a href="#" class="hover:text-white transition">شگفت‌انگیزها</a>
+      <a href="#" class="hover:text-white transition">موبایل</a>
+      <a href="#" class="text-blue-400 font-bold border-b-2 border-blue-400 pb-0.5">پوشیدنی</a>
+      <a href="#" class="hover:text-white transition">لوازم جانبی</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 w-64 focus-within:border-blue-400/60 transition">
+        <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        <input type="text" placeholder="جستجوی محصول..." class="bg-transparent outline-none text-sm w-full placeholder:text-gray-500">
+      </div>
+      <button class="relative nav-btn rounded-full flex items-center justify-center !w-11 !h-11">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
+        <span id="cartBadge" class="cart-badge absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-b from-blue-400 to-blue-600 text-[10px] font-bold flex items-center justify-center">۱</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1400px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10">
+
+  <!-- breadcrumb -->
+  <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-400 mb-6">
+    <a href="#" class="hover:text-blue-400 transition">خانه</a>
+    <span class="text-gray-600">/</span>
+    <a href="#" class="hover:text-blue-400 transition">پوشیدنی هوشمند</a>
+    <span class="text-gray-600">/</span>
+    <span class="text-gray-200">ساعت هوشمند ورزشی پرو ایکس</span>
+  </div>
+
+  <!-- ═══════════ PRODUCT HERO ═══════════ -->
+  <div class="grid lg:grid-cols-2 gap-8 xl:gap-14 items-start">
+
+    <!-- Gallery -->
+    <section class="reveal in">
+      <div id="stage" class="glass-panel rounded-[2rem] p-6 sm:p-10 h-[340px] sm:h-[420px] flex items-center justify-center relative overflow-hidden" style="transform-style:preserve-3d;">
+        <span class="absolute top-4 right-4 z-10 bg-gradient-to-b from-red-500 to-red-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-lg">٪۱۳ تخفیف</span>
+        <span class="absolute top-4 left-4 z-10 bg-gradient-to-b from-blue-400 to-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-lg">جدید</span>
+
+        <span class="sparkle text-xl" style="top:18%; right:22%;">✦</span>
+        <span class="sparkle text-sm" style="top:30%; left:18%; animation-delay:.8s;">✦</span>
+        <span class="sparkle text-lg" style="bottom:28%; right:14%; animation-delay:1.6s;">✦</span>
+
+        <div id="stageGlow" class="floor-glow absolute bottom-6 w-56 h-14"></div>
+        <div id="stageImg" class="stage-img prod-img relative z-[1]">⌚</div>
+
+        <span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] text-blue-200/60 bg-white/5 border border-white/10 rounded-full px-3 py-1" id="stageLabel">نمای اصلی</span>
+      </div>
+
+      <!-- thumbnails -->
+      <div class="flex gap-3 mt-4" id="thumbs">
+        <button class="thumb active glass-card rounded-2xl w-20 h-20 shrink-0 flex flex-col items-center justify-center gap-1" data-emoji="⌚" data-glow="rgba(60,130,255,0.45)" data-label="نمای اصلی">
+          <span class="text-3xl">⌚</span><span class="text-[9px] text-gray-400">نمای اصلی</span>
+        </button>
+        <button class="thumb glass-card rounded-2xl w-20 h-20 shrink-0 flex flex-col items-center justify-center gap-1" data-emoji="🏃" data-glow="rgba(60,220,150,0.40)" data-label="حالت ورزشی">
+          <span class="text-3xl">🏃</span><span class="text-[9px] text-gray-400">ورزشی</span>
+        </button>
+        <button class="thumb glass-card rounded-2xl w-20 h-20 shrink-0 flex flex-col items-center justify-center gap-1" data-emoji="💓" data-glow="rgba(255,80,110,0.40)" data-label="سنسور سلامت">
+          <span class="text-3xl">💓</span><span class="text-[9px] text-gray-400">سلامت</span>
+        </button>
+        <button class="thumb glass-card rounded-2xl w-20 h-20 shrink-0 flex flex-col items-center justify-center gap-1" data-emoji="📦" data-glow="rgba(255,180,70,0.38)" data-label="اقلام همراه">
+          <span class="text-3xl">📦</span><span class="text-[9px] text-gray-400">همراه</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Info -->
+    <section class="reveal in">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span class="text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-400/30 rounded-full px-3 py-1">پوشیدنی هوشمند</span>
+        <span class="flex items-center gap-1 text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-full px-3 py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> موجود در انبار
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-snug">ساعت هوشمند ورزشی پرو ایکس</h1>
+      <p class="text-gray-400 text-sm mt-2 leading-7">مجهز به سنسور ضربان قلب، پایش اکسیژن خون و GPS داخلی؛ همراه حرفه‌ای شما در هر تمرین.</p>
+
+      <div class="flex items-center gap-3 mt-4">
+        <span class="text-amber-400 text-sm tracking-tighter">★★★★<span class="text-gray-600">★</span></span>
+        <span class="text-sm font-bold">۴٫۶</span>
+        <a href="#tabs" class="text-xs text-gray-400 hover:text-blue-300 transition border-b border-dashed border-gray-600 pb-0.5">(۲۱۸ دیدگاه)</a>
+        <span class="text-gray-700">|</span>
+        <span class="text-xs text-gray-400">فروش: <b class="text-gray-200">+۱٬۲۰۰ عدد</b></span>
+      </div>
+
+      <!-- price + countdown -->
+      <div class="glass-card rounded-2xl p-5 mt-6 !transform-none hover:!transform-none">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="text-xs text-gray-500 line-through mb-1">۹۲۰٬۰۰۰ تومان</div>
+            <div class="text-3xl sm:text-4xl font-black">۷۹۹٬۰۰۰ <span class="text-sm font-medium text-gray-300">تومان</span></div>
+          </div>
+          <div class="text-left">
+            <div class="text-[11px] text-gray-400 mb-1.5">⏳ پایان تخفیف ویژه تا:</div>
+            <div class="flex items-center gap-1.5 font-bold text-lg tabular-nums" dir="ltr">
+              <div class="t-box rounded-lg px-2 py-1 text-center" id="t-h">۱۴</div><span class="text-gray-500">:</span>
+              <div class="t-box rounded-lg px-2 py-1 text-center" id="t-m">۲۳</div><span class="text-gray-500">:</span>
+              <div class="t-box rounded-lg px-2 py-1 text-center text-blue-300" id="t-s">۴۵</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- color -->
+      <div class="mt-6">
+        <div class="text-sm text-gray-300 mb-3">رنگ بند: <b id="colorName" class="text-white">مشکی کلاسیک</b></div>
+        <div class="flex gap-3" id="swatches">
+          <button class="swatch active w-9 h-9 rounded-full" style="background:radial-gradient(circle at 35% 30%, #3a3f4c, #0c0e13);" data-name="مشکی کلاسیک" data-glow="rgba(140,170,255,0.35)" title="مشکی"></button>
+          <button class="swatch w-9 h-9 rounded-full" style="background:radial-gradient(circle at 35% 30%, #4a8dff, #123a8f);" data-name="آبی اقیانوسی" data-glow="rgba(50,120,255,0.5)" title="آبی"></button>
+          <button class="swatch w-9 h-9 rounded-full" style="background:radial-gradient(circle at 35% 30%, #f0f4fb, #97a3b8);" data-name="نقره‌ای متال" data-glow="rgba(210,225,255,0.4)" title="نقره‌ای"></button>
+          <button class="swatch w-9 h-9 rounded-full" style="background:radial-gradient(circle at 35% 30%, #ffb3a4, #b4574e);" data-name="رزگلد" data-glow="rgba(255,130,120,0.4)" title="رزگلد"></button>
+        </div>
+      </div>
+
+      <!-- actions -->
+      <div class="flex items-center gap-3 mt-7">
+        <div class="flex items-center glass-card rounded-xl !transform-none hover:!transform-none">
+          <button id="qPlus" class="qbtn w-11 h-12 rounded-r-xl text-xl text-blue-300">+</button>
+          <span id="qty" class="w-10 text-center font-bold">۱</span>
+          <button id="qMinus" class="qbtn w-11 h-12 rounded-l-xl text-xl text-blue-300" disabled>−</button>
+        </div>
+        <button onclick="addToCart()" class="cta-btn flex-1 h-12 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 12.6a1.5 1.5 0 0 0 1.48 1.25h9.6a1.5 1.5 0 0 0 1.47-1.19L20.25 7.5H5.1M9 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm8.25 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+          افزودن به سبد خرید
+        </button>
+        <button id="wishBtn" class="wish-btn glass-card rounded-xl w-12 h-12 flex items-center justify-center text-gray-300 !transform-none" title="علاقه‌مندی">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+        </button>
+      </div>
+
+      <!-- stock -->
+      <div class="mt-6">
+        <div class="flex justify-between text-xs mb-1.5"><span class="text-orange-300 font-bold">🔥 تنها ۷ عدد در انبار باقی مانده</span><span class="text-gray-500">ظرفیت: ۲۵</span></div>
+        <div class="h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="stock-fill h-full rounded-full" style="width:28%"></div></div>
+      </div>
+
+      <!-- perks -->
+      <div class="grid grid-cols-3 gap-3 mt-7">
+        <div class="glass-card rounded-xl p-3 text-center !transform-none hover:!transform-none"><div class="text-2xl mb-1">🚀</div><div class="text-[11px] text-gray-300 leading-5">ارسال سریع<br><span class="text-gray-500">تحویل ۲۴ ساعته تهران</span></div></div>
+        <div class="glass-card rounded-xl p-3 text-center !transform-none hover:!transform-none"><div class="text-2xl mb-1">🛡️</div><div class="text-[11px] text-gray-300 leading-5">گارانتی ۱۸ ماهه<br><span class="text-gray-500">شرکتی معتبر</span></div></div>
+        <div class="glass-card rounded-xl p-3 text-center !transform-none hover:!transform-none"><div class="text-2xl mb-1">↩️</div><div class="text-[11px] text-gray-300 leading-5">۷ روز ضمانت<br><span class="text-gray-500">بازگشت کالا</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════ TABS ═══════════ -->
+  <section id="tabs" class="reveal mt-14 sm:mt-20">
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button class="tab-btn active rounded-xl px-5 py-2.5 text-sm font-bold" data-tab="desc">توضیحات</button>
+      <button class="tab-btn rounded-xl px-5 py-2.5 text-sm font-bold text-gray-400 bg-white/5 border border-white/10" data-tab="specs">مشخصات فنی</button>
+      <button class="tab-btn rounded-xl px-5 py-2.5 text-sm font-bold text-gray-400 bg-white/5 border border-white/10" data-tab="reviews">دیدگاه‌ها (۲۱۸)</button>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-6 sm:p-10">
+
+      <!-- description -->
+      <div class="tab-panel active" id="panel-desc">
+        <h2 class="text-xl font-extrabold mb-4">همراه هوشمند شما در هر قدم</h2>
+        <p class="text-gray-300 text-sm leading-8 mb-6">ساعت هوشمند ورزشی «پرو ایکس» با نمایشگر آمولد ۱٫۴۳ اینچی و روشنایی خیره‌کننده، تجربه‌ای فراتر از یک ساعت دیجیتال ارائه می‌دهد. این گجت با پایش لحظه‌ای ضربان قلب، اکسیژن خون و کیفیت خواب، تصویری کامل از وضعیت سلامتی شما ترسیم می‌کند.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="flex items-start gap-3 bg-white/[.03] border border-white/5 rounded-xl p-4"><span class="text-xl">📡</span><div><b class="text-sm">GPS داخلی</b><p class="text-xs text-gray-400 mt-1 leading-6">ثبت مسیر دوچرخه‌سویری و دویدن بدون نیاز به گوشی</p></div></div>
+          <div class="flex items-start gap-3 bg-white/[.03] border border-white/5 rounded-xl p-4"><span class="text-xl">💧</span><div><b class="text-sm">مقاومت ۵ATM</b><p class="text-xs text-gray-400 mt-1 leading-6">شنای آزاد تا عمق ۵۰ متری بدون هیچ نگرانی</p></div></div>
+          <div class="flex items-start gap-3 bg-white/[.03] border border-white/5 rounded-xl p-4"><span class="text-xl">🔋</span><div><b class="text-sm">باتری ۱۲ روزه</b><p class="text-xs text-gray-400 mt-1 leading-6">یک بار شارژ، نزدیک به دو هفته استفاده مداوم</p></div></div>
+          <div class="flex items-start gap-3 bg-white/[.03] border border-white/5 rounded-xl p-4"><span class="text-xl">🏋️</span><div><b class="text-sm">۱۲۰ حالت ورزشی</b><p class="text-xs text-gray-400 mt-1 leading-6">از یوگا تا کراس‌فیت، با تحلیل دقیق کالری و زمان</p></div></div>
+        </div>
+      </div>
+
+      <!-- specs -->
+      <div class="tab-panel" id="panel-specs">
+        <div class="grid md:grid-cols-2 gap-x-12">
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">صفحه‌نمایش</span><span class="font-medium">۱٫۴۳ اینچ AMOLED</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">عمر باتری</span><span class="font-medium">تا ۱۲ روز استفاده مداوم</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">مقاومت در برابر آب</span><span class="font-medium">۵ اتمسفر (5ATM)</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">سنسورها</span><span class="font-medium">ضربان قلب، SpO2، GPS</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">اتصال</span><span class="font-medium">بلوتوث ۵٫۳</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">وزن</span><span class="font-medium">۳۸ گرم</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">سازگاری</span><span class="font-medium">Android 8+ / iOS 13+</span></div>
+          <div class="flex justify-between py-3.5 border-b border-white/5 text-sm"><span class="text-gray-400">حالت‌های ورزشی</span><span class="font-medium">۱۲۰ حالت</span></div>
+        </div>
+      </div>
+
+      <!-- reviews -->
+      <div class="tab-panel" id="panel-reviews">
+        <div class="grid lg:grid-cols-[280px,1fr] gap-8">
+          <div class="bg-white/[.03] border border-white/8 rounded-2xl p-6 h-fit">
+            <div class="text-5xl font-black text-blue-300">۴٫۶</div>
+            <div class="text-amber-400 mt-2">★★★★<span class="text-gray-600">★</span></div>
+            <div class="text-xs text-gray-400 mt-1 mb-5">از مجموع ۲۱۸ دیدگاه</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center gap-2"><span class="w-3 text-gray-400">۵</span><div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill" style="width:72%"></div></div><span class="w-8 text-gray-500">٪۷۲</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 text-gray-400">۴</span><div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill" style="width:18%"></div></div><span class="w-8 text-gray-500">٪۱۸</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 text-gray-400">۳</span><div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill" style="width:6%"></div></div><span class="w-8 text-gray-500">٪۶</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 text-gray-400">۲</span><div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill" style="width:2%"></div></div><span class="w-8 text-gray-500">٪۲</span></div>
+              <div class="flex items-center gap-2"><span class="w-3 text-gray-400">۱</span><div class="flex-1 h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill" style="width:2%"></div></div><span class="w-8 text-gray-500">٪۲</span></div>
+            </div>
+            <button class="w-full mt-6 cta-btn rounded-xl py-2.5 text-sm font-bold">ثبت دیدگاه شما</button>
+          </div>
+
+          <div class="space-y-4">
+            <article class="bg-white/[.03] border border-white/8 rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-800 flex items-center justify-center font-bold">س</div>
+                  <div><b class="text-sm">سارا محمدی</b><div class="text-[11px] text-gray-500">۲ هفته پیش • خرید تأیید شده</div></div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★★</span>
+              </div>
+              <p class="text-sm text-gray-300 leading-7">بعد از یک ماه استفاده روزانه، باتری واقعاً عالی عمل می‌کنه. سنسور ضربان قلب با دستگاه پزشکی مقایسه کردم و اختلافش زیر یک واحد بود. برای دویدن با GPS داخلی فوق‌العاده‌ست.</p>
+              <button class="like-btn mt-3 text-[11px] text-gray-400 border border-white/10 rounded-full px-3 py-1 transition" data-count="۲۴">👍 مفید بود (<span>۲۴</span>)</button>
+            </article>
+
+            <article class="bg-white/[.03] border border-white/8 rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-purple-800 flex items-center justify-center font-bold">ا</div>
+                  <div><b class="text-sm">امیر رضایی</b><div class="text-[11px] text-gray-500">۱ ماه پیش • خرید تأیید شده</div></div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★<span class="text-gray-600">★</span></span>
+              </div>
+              <p class="text-sm text-gray-300 leading-7">کیفیت ساخت و صفحه نمایش در این قیمت بی‌رقیب‌ه. فقط کاش اپلیکیشن فارسی‌سازی کامل‌تری داشت. در کل از خریدم راضی‌ام و بند سیلیکونی‌اش خیلی راحته.</p>
+              <button class="like-btn mt-3 text-[11px] text-gray-400 border border-white/10 rounded-full px-3 py-1 transition" data-count="۱۷">👍 مفید بود (<span>۱۷</span>)</button>
+            </article>
+
+            <article class="bg-white/[.03] border border-white/8 rounded-2xl p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center font-bold">ن</div>
+                  <div><b class="text-sm">نگار کریمی</b><div class="text-[11px] text-gray-500">۳ هفته پیش • خرید تأیید شده</div></div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★★</span>
+              </div>
+              <p class="text-sm text-gray-300 leading-7">باهاش شنا رفتم و هیچ مشکلی نداشت! پایش خوابش هم دقیق‌تر از چیزی بود که انتظار داشتم. ارسال تکنوشاپ هم واقعاً سریع بود، روز بعدش دستم رسید.</p>
+              <button class="like-btn mt-3 text-[11px] text-gray-400 border border-white/10 rounded-full px-3 py-1 transition" data-count="۱۱">👍 مفید بود (<span>۱۱</span>)</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ RELATED ═══════════ -->
+  <section class="reveal mt-14 sm:mt-20">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">پیشنهادهای مشابه</h2>
+        <p class="text-gray-500 text-sm mt-1">شاید این محصولات هم شما را جذب کند</p>
+      </div>
+      <div class="hidden sm:flex gap-2">
+        <button onclick="scrollCar(-1)" class="nav-btn rounded-full flex items-center justify-center"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
+        <button onclick="scrollCar(1)" class="nav-btn rounded-full flex items-center justify-center"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
+      </div>
+    </div>
+
+    <div id="carousel" class="carousel flex gap-5 overflow-x-auto pb-4 pt-2 snap-x">
+      <!-- card -->
+      <div class="glass-card rounded-3xl p-5 min-w-[240px] w-[240px] shrink-0 snap-start relative">
+        <span class="absolute top-4 right-4 z-10 bg-gradient-to-b from-orange-400 to-orange-600 text-white text-[10px] font-bold px-3 py-1 rounded-lg shadow-lg">پرفروش</span>
+        <div class="h-40 flex items-center justify-center relative mt-3">
+          <div class="floor-glow absolute bottom-2 w-32 h-8 opacity-40" style="background:radial-gradient(ellipse,rgba(255,140,40,0.35),transparent 70%)"></div>
+          <div class="prod-img text-7xl">🎧</div>
+        </div>
+        <h3 class="text-base font-bold mt-4">هدفون بی‌سیم بلوتوث</h3>
+        <p class="text-gray-400 text-xs mt-1">کیفیت صدای عالی</p>
+        <div class="border-t border-white/10 my-4"></div>
+        <div class="flex items-center justify-between">
+          <button onclick="quickAdd(this,'هدفون بی‌سیم')" class="add-btn cta-btn w-10 h-10 !shadow-md rounded-xl flex items-center justify-center text-2xl font-light">+</button>
+          <div class="text-left"><div class="text-lg font-extrabold">۳۴۹٬۰۰۰ <span class="text-xs font-normal text-gray-300">تومان</span></div><div class="text-[11px] text-gray-500 line-through">۵۲۰٬۰۰۰</div></div>
+        </div>
+      </div>
+      <!-- card -->
+      <div class="glass-card rounded-3xl p-5 min-w-[240px] w-[240px] shrink-0 snap-start relative">
+        <div class="h-40 flex items-center justify-center relative mt-3">
+          <div class="floor-glow absolute bottom-2 w-32 h-8 opacity-30"></div>
+          <div class="prod-img text-7xl">👟</div>
+        </div>
+        <h3 class="text-base font-bold mt-4">کفش اسپرت سفید</h3>
+        <p class="text-gray-400 text-xs mt-1">شیک و راحت</p>
+        <div class="border-t border-white/10 my-4"></div>
+        <div class="flex items-center justify-between">
+          <button onclick="quickAdd(this,'کفش اسپرت')" class="add-btn cta-btn w-10 h-10 !shadow-md rounded-xl flex items-center justify-center text-2xl font-light">+</button>
+          <div class="text-left"><div class="text-lg font-extrabold">۲۴۵٬۰۰۰ <span class="text-xs font-normal text-gray-300">تومان</span></div><div class="text-[11px] text-gray-500 line-through">۳۵۰٬۰۰۰</div></div>
+        </div>
+      </div>
+      <!-- card -->
+      <div class="glass-card rounded-3xl p-5 min-w-[240px] w-[240px] shrink-0 snap-start relative">
+        <span class="absolute top-4 right-4 z-10 bg-gradient-to-b from-red-500 to-red-700 text-white text-[10px] font-bold px-3 py-1 rounded-lg shadow-lg">ویژه</span>
+        <div class="h-40 flex items-center justify-center relative mt-3">
+          <div class="floor-glow absolute bottom-2 w-32 h-8 opacity-40" style="background:radial-gradient(ellipse,rgba(255,40,80,0.35),transparent 70%)"></div>
+          <div class="prod-img text-7xl">🧴</div>
+        </div>
+        <h3 class="text-base font-bold mt-4">عطر زنانه لوکس</h3>
+        <p class="text-gray-400 text-xs mt-1">با رایحه ماندگار</p>
+        <div class="border-t border-white/10 my-4"></div>
+        <div class="flex items-center justify-between">
+          <button onclick="quickAdd(this,'عطر زنانه')" class="add-btn cta-btn w-10 h-10 !shadow-md rounded-xl flex items-center justify-center text-2xl font-light">+</button>
+          <div class="text-left"><div class="text-lg font-extrabold">۴۸۵٬۰۰۰ <span class="text-xs font-normal text-gray-300">تومان</span></div><div class="text-[11px] text-gray-500 line-through">۷۰۰٬۰۰۰</div></div>
+        </div>
+      </div>
+      <!-- card -->
+      <div class="glass-card rounded-3xl p-5 min-w-[240px] w-[240px] shrink-0 snap-start relative">
+        <div class="h-40 flex items-center justify-center relative mt-3">
+          <div class="floor-glow absolute bottom-2 w-32 h-8 opacity-30" style="background:radial-gradient(ellipse,rgba(90,200,255,0.3),transparent 70%)"></div>
+          <div class="prod-img text-7xl">📷</div>
+        </div>
+        <h3 class="text-base font-bold mt-4">دورستان ورزشی</h3>
+        <p class="text-gray-400 text-xs mt-1">مقاوم در برابر ضربه</p>
+        <div class="border-t border-white/10 my-4"></div>
+        <div class="flex items-center justify-between">
+          <button onclick="quickAdd(this,'دوربین ورزشی')" class="add-btn cta-btn w-10 h-10 !shadow-md rounded-xl flex items-center justify-center text-2xl font-light">+</button>
+          <div class="text-left"><div class="text-lg font-extrabold">۱٬۲۵۰٬۰۰۰ <span class="text-xs font-normal text-gray-300">تومان</span></div><div class="text-[11px] text-gray-500 line-through">۱٬۴۸۰٬۰۰۰</div></div>
+        </div>
+      </div>
+      <!-- card -->
+      <div class="glass-card rounded-3xl p-5 min-w-[240px] w-[240px] shrink-0 snap-start relative">
+        <span class="absolute top-4 right-4 z-10 bg-gradient-to-b from-blue-400 to-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-lg shadow-lg">جدید</span>
+        <div class="h-40 flex items-center justify-center relative mt-3">
+          <div class="floor-glow absolute bottom-2 w-32 h-8 opacity-35" style="background:radial-gradient(ellipse,rgba(150,90,255,0.35),transparent 70%)"></div>
+          <div class="prod-img text-7xl">🔊</div>
+        </div>
+        <h3 class="text-base font-bold mt-4">اسپیکر قابل حمل</h3>
+        <p class="text-gray-400 text-xs mt-1">صدای ۳۶۰ درجه</p>
+        <div class="border-t border-white/10 my-4"></div>
+        <div class="flex items-center justify-between">
+          <button onclick="quickAdd(this,'اسپیکر قابل حمل')" class="add-btn cta-btn w-10 h-10 !shadow-md rounded-xl flex items-center justify-center text-2xl font-light">+</button>
+          <div class="text-left"><div class="text-lg font-extrabold">۶۲۰٬۰۰۰ <span class="text-xs font-normal text-gray-300">تومان</span></div><div class="text-[11px] text-gray-500 line-through">۷۸۰٬۰۰۰</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="h-28 lg:hidden"></div>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="border-t border-white/5 py-8 text-center">
+  <div class="text-sm font-bold mb-1">تکنوشاپ <span class="text-blue-400">⌚</span></div>
+  <p class="text-[11px] text-gray-500">© ۱۴۰۳ تکنوشاپ — تمامی حقوق محفوظ است.</p>
+</footer>
+
+<!-- ═══════════ MOBILE STICKY BUY BAR ═══════════ -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-strong !border-b-0 !border-t !border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+  <div>
+    <div class="text-[10px] text-gray-500 line-through">۹۲۰٬۰۰۰</div>
+    <div class="text-lg font-black">۷۹۹٬۰۰۰ <span class="text-[10px] font-medium text-gray-300">تومان</span></div>
+  </div>
+  <button onclick="addToCart()" class="cta-btn rounded-xl px-6 py-3 text-sm font-bold">افزودن به سبد خرید</button>
+</div>
+
+<!-- toast -->
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 lg:bottom-8 z-[60] glass-panel rounded-2xl px-5 py-3.5 flex items-center gap-3 text-sm font-bold whitespace-nowrap">
+  <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-xs">✓</span>
+  <span id="toastMsg">به سبد خرید اضافه شد</span>
+</div>
+
+<script>
+  const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const pad = n => String(n).padStart(2,'0');
+
+  /* ── countdown ── */
+  let remain = (14*3600 + 23*60 + 45);
+  const tH=document.getElementById('t-h'), tM=document.getElementById('t-m'), tS=document.getElementById('t-s');
+  setInterval(() => {
+    remain = Math.max(0, remain-1);
+    tH.textContent = fa(pad(Math.floor(remain/3600)));
+    tM.textContent = fa(pad(Math.floor((remain%3600)/60)));
+    tS.textContent = fa(pad(remain%60));
+  }, 1000);
+
+  /* ── gallery ── */
+  const stageImg=document.getElementById('stageImg'), stageGlow=document.getElementById('stageGlow'), stageLabel=document.getElementById('stageLabel');
+  document.querySelectorAll('#thumbs .thumb').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('#thumbs .thumb').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    stageImg.textContent = t.dataset.emoji;
+    stageLabel.textContent = t.dataset.label;
+    stageGlow.style.background = `radial-gradient(ellipse at center, ${t.dataset.glow}, transparent 70%)`;
+    stageImg.classList.remove('pop'); void stageImg.offsetWidth; stageImg.classList.add('pop');
+  }));
+
+  /* ── stage tilt ── */
+  const stage=document.getElementById('stage');
+  if (matchMedia('(pointer:fine)').matches) {
+    stage.addEventListener('mousemove', e => {
+      const r=stage.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      stage.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+    });
+    stage.addEventListener('mouseleave', ()=> stage.style.transform='');
+  }
+
+  /* ── swatches ── */
+  document.querySelectorAll('#swatches .swatch').forEach(s => s.addEventListener('click', () => {
+    document.querySelectorAll('#swatches .swatch').forEach(x=>x.classList.remove('active'));
+    s.classList.add('active');
+    document.getElementById('colorName').textContent = s.dataset.name;
+    stageGlow.style.background = `radial-gradient(ellipse at center, ${s.dataset.glow}, transparent 70%)`;
+  }));
+
+  /* ── quantity ── */
+  let qty=1;
+  const qEl=document.getElementById('qty');
+  function setQty(n){ qty=Math.min(5,Math.max(1,n)); qEl.textContent=fa(qty);
+    document.getElementById('qMinus').disabled = qty===1;
+    document.getElementById('qPlus').disabled = qty===5; }
+  document.getElementById('qPlus').onclick = ()=>setQty(qty+1);
+  document.getElementById('qMinus').onclick = ()=>setQty(qty-1);
+
+  /* ── cart & toast ── */
+  let cartCount=1, toastTimer;
+  function showToast(msg){
+    document.getElementById('toastMsg').textContent=msg;
+    const t=document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+  }
+  function addToCart(){
+    cartCount+=qty;
+    const b=document.getElementById('cartBadge');
+    b.textContent=fa(cartCount);
+    b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    showToast('ساعت هوشمند پرو ایکس به سبد اضافه شد ✓');
+  }
+  function quickAdd(btn,name){
+    cartCount+=1;
+    const b=document.getElementById('cartBadge');
+    b.textContent=fa(cartCount);
+    b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    showToast(name+' به سبد اضافه شد ✓');
+  }
+
+  /* ── wishlist ── */
+  document.getElementById('wishBtn').addEventListener('click', function(){
+    this.classList.toggle('active');
+    if(this.classList.contains('active')) showToast('به علاقه‌مندی‌ها اضافه شد ♥');
+  });
+
+  /* ── tabs ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b=>{
+      b.classList.remove('active');
+      b.classList.add('text-gray-400','bg-white/5','border','border-white/10');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-gray-400','bg-white/5','border','border-white/10');
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  }));
+
+  /* ── review likes ── */
+  document.querySelectorAll('.like-btn').forEach(b=>b.addEventListener('click',function(){
+    if(this.classList.contains('liked')) return;
+    this.classList.add('liked');
+    const n=parseInt(this.dataset.count.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))+1;
+    this.dataset.count=n;
+    this.innerHTML='👍 مفید بود (<span>'+fa(n)+'</span>)';
+  }));
+
+  /* ── related carousel ── */
+  function scrollCar(dir){
+    document.getElementById('carousel').scrollBy({left: dir*270, behavior:'smooth'});
+  }
+
+  /* ── scroll reveal ── */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
